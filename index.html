@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .nav-active { background-color: #1e293b; color: #60a5fa; border-left: 4px solid #3b82f6; }
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <div class="min-h-screen flex">
+        <aside class="w-72 bg-[#0f172a] text-white flex flex-col fixed h-screen shadow-xl z-20">
+            <div class="p-8 border-b border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2.5 rounded-xl"><i class="fas fa-graduation-cap text-lg"></i></div>
+                    <div>
+                        <h1 class="font-extrabold text-lg leading-none">Student Hub</h1>
+                        <span class="text-[10px] text-blue-400 font-bold uppercase tracking-widest">Dashboard</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 border-b border-slate-800/60 bg-slate-900/40 flex items-center space-x-3.5">
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-300"></div>
+                    <img id="studentAvatarDisplay" src="https://api.dicebear.com/7.x/bottts/svg?seed=Fallback" alt="Avatar" class="w-12 h-12 bg-slate-800 rounded-2xl relative border border-slate-700/50 p-0.5 object-cover">
+                </div>
+                <div class="truncate flex-1">
+                    <p id="studentNameDisplay" class="font-extrabold text-slate-200 text-sm truncate">Loading Account...</p>
+                    <p id="studentCourseDisplay" class="text-[10px] text-blue-400 font-black mt-0.5 uppercase tracking-wider">Fetching Info...</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-2 mt-2">
+                <button id="nav-dashboard" class="nav-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-slate-400 font-bold hover:bg-slate-800/50 transition-all nav-active" data-tab="dashboard">
+                    <i class="fas fa-th-large w-5"></i> <span>Overview Feed</span>
+                </button>
+                <button id="nav-profile" class="nav-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-slate-400 font-bold hover:bg-slate-800/50 transition-all" data-tab="profile">
+                    <i class="fas fa-id-card w-5"></i> <span>🪪 Personal Profile</span>
+                </button>
+                <button id="nav-lessons" class="nav-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-slate-400 font-bold hover:bg-slate-800/50 transition-all" data-tab="lessons">
+                    <i class="fas fa-book-reader w-5"></i> <span>📚 Lesson Materials</span>
+                </button>
+                <button id="nav-activities" class="nav-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-slate-400 font-bold hover:bg-slate-800/50 transition-all" data-tab="activities">
+                    <i class="fas fa-laptop-code w-5"></i> <span>🎯 Practical Activities</span>
+                </button>
+                <button id="nav-assignments" class="nav-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl text-slate-400 font-bold hover:bg-slate-800/50 transition-all" data-tab="assignments">
+                    <i class="fas fa-file-signature w-5"></i> <span>📝 Class Assignments</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800">
+                <button id="btnLogoutPortal" class="w-full flex items-center justify-center space-x-2 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white p-3.5 rounded-xl text-sm font-bold transition-all">
+                    <i class="fas fa-sign-out-alt"></i> <span>Logout </span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-72 p-10 min-h-screen">
+            
+            <section id="section-dashboard" class="content-section active space-y-6">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800 uppercase">Dashboard Bulletin</h2>
+                    <p class="text-sm text-slate-400 font-bold">
+    Real-time academic updates and announcements
+</p>
+                </div>
+                <div class="space-y-4 max-w-4xl">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+
+    <div class="bg-white rounded-3xl p-6 shadow-sm border">
+        <p class="text-xs uppercase font-black text-slate-400">
+            Total Lessons
+        </p>
+
+        <h1 id="statLessons"
+            class="text-4xl font-black text-blue-600 mt-3">
+            0
+        </h1>
+    </div>
+
+    <div class="bg-white rounded-3xl p-6 shadow-sm border">
+        <p class="text-xs uppercase font-black text-slate-400">
+            Activities
+        </p>
+
+        <h1 id="statActivities"
+            class="text-4xl font-black text-amber-500 mt-3">
+            0
+        </h1>
+    </div>
+
+    <div class="bg-white rounded-3xl p-6 shadow-sm border">
+        <p class="text-xs uppercase font-black text-slate-400">
+            Assignments
+        </p>
+
+        <h1 id="statAssignments"
+            class="text-4xl font-black text-purple-600 mt-3">
+            0
+        </h1>
+    </div>
+
+</div>
+
+<div id="dash-announcement" class="space-y-3"></div>
+                </div>
+            </section>
+
+<section id="section-profile" class="content-section space-y-6">
+
+    
+    <div class="flex items-center justify-between">
+
+        <div>
+            <h2 class="text-2xl font-black text-slate-800 uppercase">
+                🪪 Student Academic Profile
+            </h2>
+
+            <p class="text-sm text-slate-400 font-bold">
+                Official student information from database
+            </p>
+        </div>
+
+        <div class="flex gap-2">
+
+            <button id="btn-edit"
+                class="bg-slate-900 text-white px-6 py-2 rounded-xl text-xs font-black hover:bg-blue-600 transition-all">
+
+                EDIT PROFILE
+
+            </button>
+
+            <button id="btn-save"
+                class="hidden bg-green-600 text-white px-6 py-2 rounded-xl text-xs font-black hover:bg-green-700 transition-all">
+
+                SAVE CHANGES
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="max-w-6xl bg-white rounded-[2.5rem] border border-slate-100 shadow-xl p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="flex flex-col items-center justify-center bg-slate-50 p-6 rounded-[2rem] border border-slate-100 text-center">
+
+            <img id="cardProfileAvatar"
+                src="https://api.dicebear.com/7.x/bottts/svg?seed=Fallback"
+                class="w-32 h-32 bg-white border rounded-[2rem] p-2 shadow-sm mb-4 object-cover">
+
+            <span class="bg-blue-100 text-blue-700 text-[10px] font-black uppercase px-3 py-1 rounded-full">
+                VERIFIED STUDENT
+            </span>
+
+        </div>
+
+        
+        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-5">
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Full Name
+                </span>
+
+                <p id="cardStudentName"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Student ID
+                </span>
+
+                <p id="cardStudentID"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Email Address
+                </span>
+
+                <p id="cardStudentEmail"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Course & Year
+                </span>
+
+                <p id="cardStudentCourse"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Contact Number
+                </span>
+
+                <p id="cardStudentContact"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Birth Date
+                </span>
+
+                <p id="cardStudentBdate"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Gender
+                </span>
+
+                <p id="cardStudentGender"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+            <div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    Home Address
+                </span>
+
+                <p id="cardStudentAddress"
+                    class="profile-input font-bold text-slate-800 text-sm mt-1"
+                    contenteditable="false">
+                    ---
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="section-lessons" class="content-section space-y-6">
+
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-2xl font-black text-slate-800 uppercase">
+                📚 Lectures & Reference Modules
+            </h2>
+
+            <p class="text-sm text-slate-400 font-bold">
+                Access learning materials uploaded by your instructor
+            </p>
+        </div>
+    </div>
+
+    <div id="lessons-container"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+
+</section>
+
+<section id="section-activities" class="content-section space-y-6">
+
+    <div class="flex items-center justify-between">
+
+        <div>
+            <h2 class="text-2xl font-black text-slate-800 uppercase">
+                🎯 Programming Practical Activities
+            </h2>
+
+            <p class="text-sm text-slate-400 font-bold">
+                Complete hands-on coding exercises and laboratory tasks
+            </p>
+        </div>
+
+    </div>
+
+    <div id="activities-container"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+
+</section>
+
+<section id="section-assignments" class="content-section space-y-6">
+
+    <div class="flex items-center justify-between">
+
+        <div>
+            <h2 class="text-2xl font-black text-slate-800 uppercase">
+                📝 Written Tasks & Assignments
+            </h2>
+
+            <p class="text-sm text-slate-400 font-bold">
+                Submit your written outputs and project requirements
+            </p>
+        </div>
+
+    </div>
+
+    <div id="assignments-container"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+
+</section>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, getDoc, addDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtshCnMx25waGOtp2Tpk70FFZ5KHjy49Q",
+            authDomain: "e-learning-system-c5061.firebaseapp.com",
+            projectId: "e-learning-system-c5061",
+            storageBucket: "e-learning-system-c5061.appspot.com",
+            messagingSenderId: "735088663528",
+            appId: "1:735088663528:web:aad5fba91fd6704fd4e25d"
+        };
+
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const storage = getStorage(app);
+
+const editBtn = document.getElementById('btn-edit');
+const saveBtn = document.getElementById('btn-save');
+
+const editableInputs = [
+    'cardStudentName',
+    'cardStudentContact',
+    'cardStudentBdate',
+    'cardStudentGender',
+    'cardStudentAddress'
+];
+
+editBtn.addEventListener('click', () => {
+
+    editableInputs.forEach(id => {
+
+        const el = document.getElementById(id);
+
+        el.contentEditable = "true";
+
+        el.classList.add(
+            "bg-blue-50",
+            "border-b-2",
+            "border-blue-500",
+            "p-1",
+            "rounded"
+        );
+
+    });
+
+    editBtn.classList.add('hidden');
+    saveBtn.classList.remove('hidden');
+
+});
+
+saveBtn.addEventListener('click', async () => {
+
+    if(!currentUserUid){
+        return alert("User not detected.");
+    }
+
+    try {
+
+        const fullName =
+            document.getElementById('cardStudentName').innerText.trim();
+
+        const contact =
+            document.getElementById('cardStudentContact').innerText.trim();
+
+        const birthDate =
+            document.getElementById('cardStudentBdate').innerText.trim();
+
+        const gender =
+            document.getElementById('cardStudentGender').innerText.trim();
+
+        const address =
+            document.getElementById('cardStudentAddress').innerText.trim();
+
+        await updateDoc(doc(db, "students", currentUserUid), {
+
+            name: fullName,
+            contact: contact,
+            birthDate: birthDate,
+            gender: gender,
+            address: address
+
+        });
+
+        editableInputs.forEach(id => {
+
+            const el = document.getElementById(id);
+
+            el.contentEditable = "false";
+
+            el.classList.remove(
+                "bg-blue-50",
+                "border-b-2",
+                "border-blue-500",
+                "p-1",
+                "rounded"
+            );
+
+        });
+
+        document.getElementById('studentNameDisplay').innerText =
+            fullName;
+
+        editBtn.classList.remove('hidden');
+        saveBtn.classList.add('hidden');
+
+        alert("✅ Profile updated successfully!");
+
+    } catch(err) {
+
+        console.error("PROFILE UPDATE ERROR:", err);
+
+        alert(
+            "❌ Failed to update profile.\n\n" +
+            err.message
+        );
+
+    }
+
+});
+
+
+        let currentUserUid = "";
+        let currentStudentName = "";
+        let selectedFilesTracker = {};
+
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.getAttribute('data-tab');
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                const section = document.getElementById(`section-${id}`);
+                if(section) section.classList.add('active');
+                
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
+                button.classList.add('nav-active');
+            });
+        });
+
+        document.getElementById('btnLogoutPortal').addEventListener('click', () => {
+            signOut(auth).then(() => window.location.href = "login.html");
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUserUid = user.uid;
+                try {
+                    const sDoc = await getDoc(doc(db, "students", user.uid));
+                    if(sDoc.exists()){
+                        const data = sDoc.data();
+                        currentStudentName = data.name || "Student";
+                        
+                        document.getElementById('studentNameDisplay').innerText = currentStudentName;
+                        document.getElementById('studentCourseDisplay').innerText = `${data.course || 'BSIT'} — ${data.year || '1st Year'}`;
+                        if(data.avatar) {
+                            document.getElementById('studentAvatarDisplay').src = data.avatar;
+                        }
+
+                        document.getElementById('cardStudentName').innerText = currentStudentName;
+                        document.getElementById('cardStudentID').innerText = data.idNumber || "Walang ID Record";
+                        document.getElementById('cardStudentEmail').innerText = data.email || user.email;
+                        document.getElementById('cardStudentCourse').innerText =
+data.courseYear ||
+`${data.course || 'N/A'} — ${data.year || 'N/A'}`;
+                        document.getElementById('cardStudentContact').innerText = data.contact || "Walang Numero";
+                        document.getElementById('cardStudentBdate').innerText = data.birthDate || "Hindi Itinakda";
+                        document.getElementById('cardStudentGender').innerText = data.gender || "Hindi Itinakda";
+                        document.getElementById('cardStudentAddress').innerText = data.address || "Walang Alamat";
+                        document.getElementById('studentCourseDisplay').innerText =
+data.courseYear ||
+`${data.course || 'BSIT'} — ${data.year || '1st Year'}`;
+                        if(data.avatar) {
+                            document.getElementById('cardProfileAvatar').src = data.avatar;
+                        }
+                    } else {
+                        document.getElementById('studentNameDisplay').innerText = "Unknown Student";
+                    }
+                } catch(e) {
+                    console.error("Student profile fetch error:", e);
+                }
+                initStudentWorkspaceFeed();
+            } else { 
+                window.location.href = "login.html"; 
+            }
+        });
+
+        document.addEventListener('change', function(event) {
+            if (event.target && event.target.classList.contains('workspace-file-input')) {
+                const elementIdKey = event.target.getAttribute('data-key');
+                const file = event.target.files[0];
+                if(!file) return;
+
+                selectedFilesTracker[elementIdKey] = file;
+
+                const nameStatusTag = document.getElementById(`file-name-${elementIdKey}`);
+                if (nameStatusTag) {
+                    nameStatusTag.innerText = `Selected: ${file.name}`;
+                    nameStatusTag.classList.remove('hidden');
+                }
+
+                const previewImg = document.getElementById(`img-preview-${elementIdKey}`);
+                if(previewImg && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.src = e.target.result;
+                        previewImg.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        document.addEventListener('click', async function(event) {
+            const submitButton = event.target.closest('.btn-submit-solution');
+            if (!submitButton) return;
+
+            const elementKey = submitButton.getAttribute('data-key');
+            const taskTitle = submitButton.getAttribute('data-title');
+            const subjectName = submitButton.getAttribute('data-subject');
+            const taskType = submitButton.getAttribute('data-type');
+
+            const textInput = document.getElementById(`text-ans-${elementKey}`);
+            const targetFile = selectedFilesTracker[elementKey];
+            
+            let finalizedAnswerPayload = "";
+            let uploadedFileName = "";
+            let actualUsedMode = "text";
+
+            if (targetFile) {
+                actualUsedMode = "file";
+                submitButton.disabled = true;
+                submitButton.innerText = "UPLOADING FILE...";
+
+                try {
+                    const cleanTaskTitle = taskTitle.replace(/[^a-zA-Z0-9]/g, "_");
+                    const cleanStudentName = currentStudentName.replace(/[^a-zA-Z0-9]/g, "_");
+                    const storagePath = `submissions/${cleanTaskTitle}/${cleanStudentName}_${Date.now()}_${targetFile.name}`;
+                    
+                    const fileRef = ref(storage, storagePath);
+                    const uploadResult = await uploadBytes(fileRef, targetFile);
+                    finalizedAnswerPayload = await getDownloadURL(uploadResult.ref);
+                    uploadedFileName = targetFile.name;
+                } catch (storageErr) {
+                    console.error(storageErr);
+                    submitButton.disabled = false;
+                    submitButton.innerText = "Submit Solution";
+                    return alert("Storage Blocked! Tiyaking na-set sa 'allow read, write: if true;' ang rules sa Storage tab ng Firebase.");
+                }
+            } 
+            else if (textInput && textInput.value.trim()) {
+                actualUsedMode = "text";
+                finalizedAnswerPayload = textInput.value.trim();
+                uploadedFileName = "Text/Link Response";
+                submitButton.disabled = true;
+                submitButton.innerText = "SUBMITTING...";
+            } 
+            else {
+                return alert("Pumili ng file o mag-sulat ng sagot muna bago mag-submit.");
+            }
+
+            try {
+                await addDoc(collection(db, "submissions"), {
+                    studentName: currentStudentName,
+                    studentUid: currentUserUid,
+                    taskTitle: taskTitle,
+                    subject: subjectName,
+                    taskType: taskType,
+                    submissionType: actualUsedMode, 
+                    studentAnswer: finalizedAnswerPayload,
+                    fileName: uploadedFileName,
+                    timestamp: Date.now()
+                });
+                
+                alert(`Matagumpay mong naipasa ang iyong gawa para sa "${taskTitle}"!`);
+                window.location.reload();
+            } catch (err) { 
+                console.error(err);
+                alert("Database Error: " + err.message); 
+                submitButton.disabled = false;
+                submitButton.innerText = "Submit Solution";
+            }
+        });
+
+function initStudentWorkspaceFeed() {
+
+    onSnapshot(collection(db, "lessons"), (snap) => {
+
+        try {
+
+            const lessonContainer = document.getElementById('lessons-container');
+            const activityContainer = document.getElementById('activities-container');
+            const assignmentContainer = document.getElementById('assignments-container');
+
+            if (lessonContainer) lessonContainer.innerHTML = "";
+            if (activityContainer) activityContainer.innerHTML = "";
+            if (assignmentContainer) assignmentContainer.innerHTML = "";
+
+            let lessonCount = 0;
+            let activityCount = 0;
+            let assignmentCount = 0;
+
+            snap.forEach(d => {
+
+                const data = d.data();
+                const elementKey = d.id;
+
+                if (data.type === "lesson") lessonCount++;
+                if (data.type === "activity") activityCount++;
+                if (data.type === "assignment") assignmentCount++;
+
+                const statLessons = document.getElementById('statLessons');
+                const statActivities = document.getElementById('statActivities');
+                const statAssignments = document.getElementById('statAssignments');
+
+                if(statLessons) statLessons.innerText = lessonCount;
+                if(statActivities) statActivities.innerText = activityCount;
+                if(statAssignments) statAssignments.innerText = assignmentCount;
+
+                const cleanLink = data.link
+                    ? (data.link.startsWith('http')
+                        ? data.link
+                        : `https://${data.link}`)
+                    : '#';
+
+                let submissionWidgetHtml = "";
+
+                if (data.type !== "lesson") {
+
+                    submissionWidgetHtml = `
+                        <div class="space-y-3">
+
+                            <div class="space-y-1">
+
+                                <label class="text-[9px] font-black text-slate-400 uppercase tracking-wider block">
+                                    ✍️ Option A: Write Answer / Link
+                                </label>
+
+                                <textarea
+                                    id="text-ans-${elementKey}"
+                                    rows="2"
+                                    placeholder="Type your answer or repository link..."
+                                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none font-medium text-slate-700 resize-none">
+                                </textarea>
+
+                            </div>
+
+                            <div class="space-y-2 bg-slate-50 p-3 rounded-2xl border border-dashed border-slate-200">
+
+                                <label class="text-[9px] font-black text-slate-500 uppercase tracking-wider block">
+                                    📁 Upload File
+                                </label>
+
+                                <input
+                                    type="file"
+                                    data-key="${elementKey}"
+                                    class="workspace-file-input block w-full text-xs text-slate-500
+                                    file:mr-4
+                                    file:py-2
+                                    file:px-4
+                                    file:rounded-xl
+                                    file:border-0
+                                    file:text-xs
+                                    file:font-black
+                                    file:bg-slate-900
+                                    file:text-white
+                                    hover:file:bg-blue-600
+                                    cursor-pointer">
+
+                                <p id="file-name-${elementKey}"
+                                   class="text-[10px] text-emerald-600 font-bold hidden bg-emerald-50 p-2 rounded-lg border border-emerald-100 truncate">
+                                </p>
+
+                                <img id="img-preview-${elementKey}"
+                                     src=""
+                                     class="w-full max-h-32 object-contain rounded-xl border mt-2 hidden bg-white">
+
+                            </div>
+
+                        </div>
+                    `;
+                }
+
+                const badgeThemes =
+                    data.type === "assignment"
+                    ? "bg-purple-50 text-purple-700"
+                    : data.type === "activity"
+                    ? "bg-amber-50 text-amber-700"
+                    : "bg-blue-50 text-blue-700";
+
+                const cardTemplateHtml = `
+
+                    <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
+
+                        <div>
+
+                            <span class="${badgeThemes} text-[10px] font-black uppercase tracking-tight px-3 py-1 rounded-full block w-fit">
+                                ${data.subject || "General"}
+                            </span>
+
+                            <h4 class="font-extrabold text-slate-800 mt-4 text-sm leading-snug">
+                                ${data.title || "Untitled"}
+                            </h4>
+
+                            <p class="text-[11px] text-slate-400 font-semibold mt-1">
+                                Instructor: Prof. ${data.teacher || "Faculty"}
+                            </p>
+
+                            ${data.link ? `
+                                <a href="${cleanLink}"
+                                   target="_blank"
+                                   class="mt-2 inline-flex items-center space-x-1 text-xs text-blue-600 font-bold hover:underline">
+
+                                    <i class="fas fa-link text-[10px]"></i>
+                                    <span>View Attached File</span>
+
+                                </a>
+                            ` : ''}
+
+                        </div>
+
+                        ${
+                            data.type !== "lesson"
+
+                            ? `
+
+                            <div class="mt-4 pt-4 border-t border-slate-100 space-y-3">
+
+                                ${submissionWidgetHtml}
+
+                                <button
+                                    data-key="${elementKey}"
+                                    data-title="${data.title || 'Task'}"
+                                    data-subject="${data.subject || 'General'}"
+                                    data-type="${data.type}"
+                                    class="btn-submit-solution w-full bg-slate-900 hover:bg-blue-600 text-white block p-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+
+                                    Submit Solution
+
+                                </button>
+
+                            </div>
+
+                            `
+
+                            : `
+
+                            <div class="mt-6 pt-4 border-t border-slate-100">
+
+                                <a href="${cleanLink}"
+                                   target="_blank"
+                                   class="w-full bg-slate-900 text-white text-center block p-3.5 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-blue-600 transition-all">
+
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Access Material
+
+                                </a>
+
+                            </div>
+
+                            `
+                        }
+
+                    </div>
+                `;
+
+                if (data.type === "lesson" && lessonContainer) {
+                    lessonContainer.innerHTML += cardTemplateHtml;
+                }
+
+                if (data.type === "activity" && activityContainer) {
+                    activityContainer.innerHTML += cardTemplateHtml;
+                }
+
+                if (data.type === "assignment" && assignmentContainer) {
+                    assignmentContainer.innerHTML += cardTemplateHtml;
+                }
+
+            });
+
+        } catch(err) {
+
+            console.error("Core feed injection crashed:", err);
+
+        }
+
+    }, (error) => {
+
+        console.error("Lessons channel stream failure:", error);
+
+    });
+
+    onSnapshot(collection(db, "announcements"), (snap) => {
+
+        try {
+
+            const dashPreview = document.getElementById('dash-announcement');
+
+            if(!dashPreview) return;
+
+            dashPreview.innerHTML = "";
+
+            snap.forEach(d => {
+
+                const msgText = d.data().msg || "No message content.";
+
+                dashPreview.innerHTML += `
+
+                    <div class="p-5 rounded-2xl border border-slate-100 bg-white flex items-center space-x-4 hover:shadow-md transition-all">
+
+                        <div class="bg-blue-50 text-blue-600 p-3 rounded-xl h-fit">
+                            <i class="fas fa-bullhorn text-sm"></i>
+                        </div>
+
+                        <p class="text-xs font-bold text-slate-700 leading-relaxed">
+                            ${msgText}
+                        </p>
+
+                    </div>
+                `;
+            });
+
+        } catch(err) {
+
+            console.error("Announcements rendering failed:", err);
+
+        }
+
+    });
+
+}
+    </script>
+</body>
+</html>

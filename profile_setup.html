@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile | Sayson LMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-xl w-full bg-white rounded-[2.5rem] p-10 shadow-2xl">
+        <h2 class="text-2xl font-black text-slate-800 text-center mb-6">SETUP YOUR LMS PROFILE</h2>
+
+        <div class="flex flex-col items-center mb-8">
+            <div class="w-32 h-32 rounded-full bg-slate-100 mb-4 overflow-hidden border-4 border-blue-100 relative">
+                <img id="preview" src="https://api.dicebear.com/7.x/bottts/svg?seed=default" class="w-full h-full object-cover">
+                <video id="video" class="hidden w-full h-full object-cover" autoplay playsinline></video>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="document.getElementById('fileInput').click()" class="text-[10px] bg-slate-800 text-white px-4 py-2 rounded-lg font-black uppercase hover:bg-slate-700">Upload File</button>
+                <button type="button" id="btnCamera" class="text-[10px] bg-blue-600 text-white px-4 py-2 rounded-lg font-black uppercase hover:bg-blue-700">Open Camera</button>
+            </div>
+            <input type="file" id="fileInput" class="hidden" accept="image/*">
+            <canvas id="canvas" class="hidden"></canvas>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <input type="text" id="idNum" placeholder="Student ID" class="w-full p-4 bg-slate-50 rounded-xl font-bold text-sm outline-none">
+            <input type="tel" id="contact" placeholder="Contact #" class="w-full p-4 bg-slate-50 rounded-xl font-bold text-sm outline-none">
+            <input type="date" id="bday" class="w-full p-4 bg-slate-50 rounded-xl font-bold text-sm outline-none">
+            <select id="gender" class="w-full p-4 bg-slate-50 rounded-xl font-bold text-sm outline-none">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+        <input type="text" id="address" placeholder="Home Address" class="w-full p-4 mt-4 bg-slate-50 rounded-xl font-bold text-sm outline-none">
+
+        <button id="btnSave" class="w-full bg-blue-600 text-white p-5 rounded-2xl font-black uppercase tracking-widest mt-6 hover:bg-slate-900 transition-all">
+            SAVE & COMPLETE PROFILE
+        </button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtshCnMx25waGOtp2Tpk70FFZ5KHjy49Q",
+            authDomain: "e-learning-system-c5061.firebaseapp.com",
+            projectId: "e-learning-system-c5061",
+            storageBucket: "e-learning-system-c5061.appspot.com",
+            messagingSenderId: "735088663528",
+            appId: "1:735088663528:web:aad5fba91fd6704fd4e25d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const storage = getStorage(app);
+
+        let capturedImageBlob = null;
+        let currentUser = null;
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+        
+        document.getElementById('fileInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('preview').src = URL.createObjectURL(file);
+                capturedImageBlob = file;
+            }
+        };
+
+        document.getElementById('btnCamera').onclick = async () => {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const video = document.getElementById('video');
+            video.srcObject = stream;
+            video.classList.remove('hidden');
+            document.getElementById('preview').classList.add('hidden');
+            setTimeout(async () => {
+                const canvas = document.getElementById('canvas');
+                canvas.width = 300; canvas.height = 300;
+                canvas.getContext('2d').drawImage(video, 0, 0, 300, 300);
+                canvas.toBlob(blob => {
+                    capturedImageBlob = blob;
+                    document.getElementById('preview').src = canvas.toDataURL();
+                    document.getElementById('preview').classList.remove('hidden');
+                    video.classList.add('hidden');
+                    stream.getTracks().forEach(t => t.stop());
+                }, 'image/jpeg');
+            }, 3000);
+        };
+
+
+document.getElementById('btnSave').onclick = async () => {
+    if (!currentUser) return alert("Hinihintay pa ang authentication...");
+    
+    const btn = document.getElementById('btnSave');
+    btn.innerText = "SAVING DATA...";
+    btn.disabled = true;
+    
+    let url = "https://api.dicebear.com/7.x/bottts/svg?seed=default";
+    
+
+    if (capturedImageBlob) {
+        try {
+            const storageRef = ref(storage, 'avatars/' + currentUser.uid);
+            await uploadBytes(storageRef, capturedImageBlob);
+            url = await getDownloadURL(storageRef);
+        } catch (e) {
+            console.warn("Storage upload failed (CORS), using default image:", e);
+        }
+    }
+
+    
+    try {
+        await setDoc(doc(db, "students", currentUser.uid), {
+            idNumber: document.getElementById('idNum').value,
+            contact: document.getElementById('contact').value,
+            birthDate: document.getElementById('bday').value,
+            gender: document.getElementById('gender').value,
+            address: document.getElementById('address').value,
+            avatar: url,
+            profileCompleted: true
+        }, { merge: true });
+
+ 
+        await setDoc(doc(db, "users", currentUser.uid), {
+            profileCompleted: true
+        }, { merge: true });
+
+        alert("Profile Updated Successfully!");
+        window.location.href = "index.html";
+    } catch (error) {
+        alert("Error saving data: " + error.message);
+        btn.innerText = "SAVE & COMPLETE PROFILE";
+        btn.disabled = false;
+    }
+};
+    </script>
+</body>
+</html> 

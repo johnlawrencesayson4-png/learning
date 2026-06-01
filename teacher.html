@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Faculty Hub</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f8fafc;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fade .25s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-active {
+    background: #1e293b;
+    color: #34d399;
+    border-left: 4px solid #10b981;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flex min-h-screen">
+
+    
+    <aside class="w-72 bg-slate-950 text-white fixed h-screen flex flex-col shadow-2xl z-50">
+
+        <div class="p-8 border-b border-slate-800">
+            <div class="flex items-center gap-4">
+
+                <div class="bg-emerald-600 p-3 rounded-2xl">
+                    <i class="fas fa-chalkboard-teacher text-xl"></i>
+                </div>
+
+                <div>
+                    <h1 class="font-black text-2xl">Faculty Hub</h1>
+
+                    <p class="text-emerald-400 text-xs font-bold uppercase tracking-[3px]">
+                        Instructor Panel
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        
+        <div class="p-6 border-b border-slate-800 bg-slate-900/40">
+
+            <h2 id="teacherNameDisplay"
+                class="font-black text-lg">
+                Loading...
+            </h2>
+
+            <p id="teacherProfessionDisplay"
+               class="text-emerald-400 text-xs font-bold uppercase tracking-widest mt-1">
+
+                Instructor Faculty
+            </p>
+
+        </div>
+
+        
+        <nav class="flex-1 p-4 space-y-3 mt-4">
+
+    
+            <button id="nav-lessons"
+                    onclick="switchTab('lessons')"
+                    class="nav-active w-full flex items-center gap-3 px-5 py-4 rounded-2xl font-bold text-slate-300 hover:bg-slate-800 transition-all">
+
+                <i class="fas fa-book"></i>
+                <span>📚 Reference Lessons</span>
+
+            </button>
+
+        
+            <button id="nav-activities"
+                    onclick="switchTab('activities')"
+                    class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl font-bold text-slate-300 hover:bg-slate-800 transition-all">
+
+                <i class="fas fa-laptop-code"></i>
+                <span>🎯 Practical Activities</span>
+
+            </button>
+
+    
+            <button id="nav-assignments"
+                    onclick="switchTab('assignments')"
+                    class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl font-bold text-slate-300 hover:bg-slate-800 transition-all">
+
+                <i class="fas fa-file-signature"></i>
+                <span>📝 Class Assignments</span>
+
+            </button>
+
+
+            <button id="nav-attendance"
+                    onclick="switchTab('attendance')"
+                    class="w-full flex items-center gap-3 px-5 py-4 rounded-2xl font-bold text-slate-300 hover:bg-slate-800 transition-all">
+
+                <i class="fas fa-user-check"></i>
+                <span>🎓 Attendance Gate</span>
+
+            </button>
+
+        </nav>
+
+        
+        <div class="p-4 border-t border-slate-800">
+
+            <button onclick="handleLogout()"
+                    class="w-full bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white p-4 rounded-2xl font-black transition-all">
+
+                <i class="fas fa-sign-out-alt"></i>
+                Logout Portal
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="flex-1 ml-72 p-10 space-y-10">
+
+
+<section id="section-lessons"
+         class="content-section active">
+
+    <div class="mb-8">
+
+        <h2 class="text-3xl font-black text-slate-800 uppercase">
+            📚 Lessons Deployer
+        </h2>
+
+        <p class="text-slate-400 font-semibold mt-2">
+            Upload and manage lesson materials.
+        </p>
+
+    </div>
+
+
+    <div class="bg-white rounded-[2rem] p-8 border shadow-sm mb-8">
+
+        <h3 class="font-black text-xl text-slate-800 mb-6">
+            Create Lesson Material
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-5">
+
+            <input id="lessonTitle"
+                   type="text"
+                   placeholder="Lesson Title"
+                   class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+            <select id="lessonSubject"
+                    class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+                <option>Programming</option>
+                <option>Web Development</option>
+                <option>Database</option>
+                <option>Networking</option>
+
+            </select>
+
+        </div>
+
+        <textarea id="lessonContent"
+                  rows="6"
+                  placeholder="Write lesson content here..."
+                  class="w-full mt-5 p-4 rounded-2xl border bg-slate-50 outline-none"></textarea>
+
+        <button onclick="deployContentData('lessons')"
+                class="mt-5 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 rounded-2xl font-black transition-all">
+
+            🚀 Deploy Lesson
+
+        </button>
+
+    </div>
+
+    
+    <div class="bg-white rounded-[2rem] border shadow-sm overflow-hidden">
+
+        <div class="p-5 border-b bg-slate-50 font-black uppercase text-sm">
+            Active Reference Lessons
+        </div>
+
+        <table class="w-full text-sm">
+
+            <thead>
+
+                <tr class="border-b bg-slate-50 text-slate-400 uppercase text-xs">
+
+                    <th class="p-4 text-left">Lesson</th>
+                    <th class="p-4 text-left">Subject</th>
+                    <th class="p-4 text-left">Teacher</th>
+                    <th class="p-4 text-center">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="table-lessons-only"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<section id="section-activities"
+         class="content-section">
+
+    <div class="mb-8">
+
+        <h2 class="text-3xl font-black text-slate-800 uppercase">
+            🎯 Practical Activities
+        </h2>
+
+        <p class="text-slate-400 font-semibold mt-2">
+            Manage coding exercises and submissions.
+        </p>
+
+    </div>
+
+    
+    <div class="bg-white rounded-[2rem] p-8 border shadow-sm mb-8">
+
+        <h3 class="font-black text-xl text-slate-800 mb-6">
+            Create Activity
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-5">
+
+            <input id="activityTitle"
+                   type="text"
+                   placeholder="Activity Title"
+                   class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+            <select id="activitySubject"
+                    class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+                <option>Programming</option>
+                <option>JavaScript</option>
+                <option>HTML & CSS</option>
+
+            </select>
+
+        </div>
+
+        <textarea id="activityInstructions"
+                  rows="6"
+                  placeholder="Write instructions here..."
+                  class="w-full mt-5 p-4 rounded-2xl border bg-slate-50 outline-none"></textarea>
+
+        <button onclick="deployContentData('activities')"
+                class="mt-5 bg-amber-500 hover:bg-amber-600 text-white px-6 py-4 rounded-2xl font-black transition-all">
+
+            🚀 Deploy Activity
+
+        </button>
+
+    </div>
+
+   
+    <div class="bg-white rounded-[2rem] border shadow-sm overflow-hidden">
+
+        <div class="p-5 border-b bg-amber-500 text-white font-black uppercase text-sm">
+            Active Practical Activities
+        </div>
+
+        <table class="w-full text-sm">
+
+            <thead>
+
+                <tr class="border-b bg-slate-50 text-slate-400 uppercase text-xs">
+
+                    <th class="p-4 text-left">Activity</th>
+                    <th class="p-4 text-left">Subject</th>
+                    <th class="p-4 text-left">Teacher</th>
+                    <th class="p-4 text-center">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="table-activities-only"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<section id="section-assignments"
+         class="content-section">
+
+    <div class="mb-8">
+
+        <h2 class="text-3xl font-black text-slate-800 uppercase">
+            📝 Class Assignments
+        </h2>
+
+        <p class="text-slate-400 font-semibold mt-2">
+            Essay and research task management.
+        </p>
+
+    </div>
+
+    
+    <div class="bg-white rounded-[2rem] p-8 border shadow-sm mb-8">
+
+        <h3 class="font-black text-xl text-slate-800 mb-6">
+            Create Assignment
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-5">
+
+            <input id="assignmentTitle"
+                   type="text"
+                   placeholder="Assignment Title"
+                   class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+            <select id="assignmentSubject"
+                    class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+                <option>Research</option>
+                <option>Capstone</option>
+                <option>System Analysis</option>
+
+            </select>
+
+        </div>
+
+        <textarea id="assignmentInstructions"
+                  rows="6"
+                  placeholder="Write assignment instructions..."
+                  class="w-full mt-5 p-4 rounded-2xl border bg-slate-50 outline-none"></textarea>
+
+        <button onclick="deployContentData('assignments')"
+                class="mt-5 bg-purple-600 hover:bg-purple-700 text-white px-6 py-4 rounded-2xl font-black transition-all">
+
+            🚀 Deploy Assignment
+
+        </button>
+
+    </div>
+
+    
+    <div class="bg-white rounded-[2rem] border shadow-sm overflow-hidden">
+
+        <div class="p-5 border-b bg-purple-600 text-white font-black uppercase text-sm">
+            Active Assignments
+        </div>
+
+        <table class="w-full text-sm">
+
+            <thead>
+
+                <tr class="border-b bg-slate-50 text-slate-400 uppercase text-xs">
+
+                    <th class="p-4 text-left">Assignment</th>
+                    <th class="p-4 text-left">Subject</th>
+                    <th class="p-4 text-left">Teacher</th>
+                    <th class="p-4 text-center">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="table-assignments-only"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<section id="section-attendance"
+         class="content-section">
+
+    <div class="mb-8">
+
+        <h2 class="text-3xl font-black text-slate-800 uppercase">
+            🎓 Attendance Portal
+        </h2>
+
+        <p class="text-slate-400 font-semibold mt-2">
+            Manage attendance records.
+        </p>
+
+    </div>
+
+    <div class="bg-white rounded-[2rem] border shadow-sm overflow-hidden">
+
+        <div class="p-5 border-b bg-blue-600 text-white font-black uppercase text-sm">
+            Attendance Records
+        </div>
+
+        <table class="w-full text-sm">
+
+            <thead>
+
+                <tr class="border-b bg-slate-50 text-slate-400 uppercase text-xs">
+
+                    <th class="p-4 text-left">Student</th>
+                    <th class="p-4 text-left">Email</th>
+                    <th class="p-4 text-left">Time</th>
+                    <th class="p-4 text-center">Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="attendanceTableBody"></tbody>
+
+        </table>
+
+        <div class="p-5">
+
+            <button onclick="markAttendance()"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-2xl font-black transition-all">
+
+                Submit Attendance
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+```
+
+        
+
+        
+        <section id="section-assignments"
+                 class="content-section">
+
+            <div class="mb-8">
+
+                <h2 class="text-3xl font-black text-slate-800 uppercase">
+                    📝 Class Assignments
+                </h2>
+
+                <p class="text-slate-400 font-semibold mt-2">
+                    Essay and research task management.
+                </p>
+
+            </div>
+
+            
+            <div class="bg-white rounded-[2rem] p-8 border shadow-sm mb-8">
+
+                <h3 class="font-black text-xl text-slate-800 mb-6">
+                    Create Assignment
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <input id="assignmentTitle"
+                           type="text"
+                           placeholder="Assignment Title"
+                           class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+                    <input id="assignmentSubject"
+                           type="text"
+                           placeholder="Subject Name"
+                           class="p-4 rounded-2xl border bg-slate-50 outline-none">
+
+                </div>
+
+                <textarea rows="6"
+                          placeholder="Write assignment instructions..."
+                          class="w-full mt-5 p-4 rounded-2xl border bg-slate-50 outline-none"></textarea>
+
+                <button onclick="deployContentData('assignments')"
+                        class="mt-5 bg-purple-600 hover:bg-purple-700 text-white px-6 py-4 rounded-2xl font-black transition-all">
+
+                    🚀 Deploy Assignment
+
+                </button>
+
+            </div>
+
+          
+            <div class="bg-white rounded-[2rem] border shadow-sm overflow-hidden">
+
+                <div class="p-5 border-b bg-purple-600 text-white font-black uppercase text-sm">
+                    Active Assignments
+                </div>
+
+                <table class="w-full text-sm">
+
+                    <thead>
+
+                        <tr class="border-b bg-slate-50 text-slate-400 uppercase text-xs">
+
+                            <th class="p-4 text-left">Assignment</th>
+                            <th class="p-4 text-left">Subject</th>
+                            <th class="p-4 text-left">Teacher</th>
+                            <th class="p-4 text-center">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="table-assignments-only"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section id="section-attendance"
+                 class="content-section">
+
+            <div class="mb-8">
+
+                <h2 class="text-3xl font-black text-slate-800 uppercase">
+                    🎓 Attendance Portal
+                </h2>
+
+                <p class="text-slate-400 font-semibold mt-2">
+                    Manage attendance records.
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-[2rem] border shadow-sm overflow-hidden">
+
+                <div class="p-5 border-b bg-blue-600 text-white font-black uppercase text-sm">
+                    Attendance Records
+                </div>
+
+                <table class="w-full text-sm">
+
+                    <thead>
+
+                        <tr class="border-b bg-slate-50 text-slate-400 uppercase text-xs">
+
+                            <th class="p-4 text-left">Student</th>
+                            <th class="p-4 text-left">Email</th>
+                            <th class="p-4 text-left">Time</th>
+                            <th class="p-4 text-center">Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="attendanceTableBody"></tbody>
+
+                </table>
+
+                <div class="p-5">
+
+                    <button onclick="markAttendance()"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-2xl font-black transition-all">
+
+                        Submit Attendance
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    onSnapshot,
+    doc,
+    getDoc,
+    deleteDoc,
+    query,
+    orderBy
+}
+from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+
+
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyAtshCnMx25waGOtp2Tpk70FFZ5KHjy49Q",
+
+    authDomain: "e-learning-system-c5061.firebaseapp.com",
+
+    projectId: "e-learning-system-c5061",
+
+    storageBucket: "e-learning-system-c5061.appspot.com",
+
+    messagingSenderId: "735088663528",
+
+    appId: "1:735088663528:web:aad5fba91fd6704fd4e25d"
+};
+
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const auth = getAuth(app);
+
+let currentTeacherName = "Instructor";
+
+
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+
+        const snap = await getDoc(doc(db, "users", user.uid));
+
+        if (!snap.exists()) {
+
+            alert("User not found.");
+            return;
+        }
+
+        const data = snap.data();
+
+        if (data.role !== "teacher") {
+
+            alert("Access denied.");
+
+            window.location.href = "index.html";
+
+            return;
+        }
+
+        currentTeacherName = data.fullName || "Instructor";
+
+        document.getElementById("teacherNameDisplay").innerText =
+            currentTeacherName;
+
+        document.getElementById("teacherProfessionDisplay").innerText =
+            data.profession || "Instructor Faculty";
+
+    } catch (err) {
+
+        console.log(err);
+
+        alert("Authentication error.");
+    }
+});
+
+
+
+window.switchTab = (id) => {
+
+    document
+        .querySelectorAll('.content-section')
+        .forEach(el => el.classList.remove('active'));
+
+    document
+        .getElementById(`section-${id}`)
+        .classList.add('active');
+
+    document
+        .querySelectorAll('nav button')
+        .forEach(btn => btn.classList.remove('nav-active'));
+
+    document
+        .getElementById(`nav-${id}`)
+        .classList.add('nav-active');
+};
+
+
+
+onSnapshot(
+
+    query(collection(db, "lessons"), orderBy("timestamp", "desc")),
+
+    (snapshot) => {
+
+        const lessonsTable =
+            document.getElementById("table-lessons-only");
+
+        const activitiesTable =
+            document.getElementById("table-activities-only");
+
+        const assignmentsTable =
+            document.getElementById("table-assignments-only");
+
+        lessonsTable.innerHTML = "";
+        activitiesTable.innerHTML = "";
+        assignmentsTable.innerHTML = "";
+
+        snapshot.forEach((docSnap) => {
+
+            const data = docSnap.data();
+
+            const row = `
+            <tr class="border-b border-slate-100 hover:bg-slate-50">
+
+                <td class="p-5">
+
+                    <div class="font-black text-slate-800">
+                        ${data.title}
+                    </div>
+
+                    <div class="text-xs text-slate-400 mt-1">
+                        ${data.subject || ""}
+                    </div>
+
+                </td>
+
+                <td class="p-5 text-right">
+
+                    <button
+                        onclick="deleteLesson('${docSnap.id}')"
+                        class="text-rose-500 hover:text-rose-700">
+
+                        <i class="fas fa-trash"></i>
+
+                    </button>
+
+                </td>
+
+            </tr>
+            `;
+
+            if (data.type === "lesson") {
+
+                lessonsTable.innerHTML += row;
+            }
+
+            if (data.type === "activity") {
+
+                activitiesTable.innerHTML += row;
+            }
+
+            if (data.type === "assignment") {
+
+                assignmentsTable.innerHTML += row;
+            }
+
+        });
+
+    }
+);
+
+
+
+onSnapshot(
+
+    query(collection(db, "attendance"), orderBy("timestamp", "desc")),
+
+    (snapshot) => {
+
+        const table =
+            document.getElementById("attendanceTableBody");
+
+        table.innerHTML = "";
+
+        snapshot.forEach((docSnap) => {
+
+            const att = docSnap.data();
+
+            table.innerHTML += `
+            <tr class="border-b border-slate-100">
+
+                <td class="p-4 font-bold">
+                    ${att.name}
+                </td>
+
+                <td class="p-4 text-slate-500">
+                    ${att.email}
+                </td>
+
+                <td class="p-4 text-slate-500">
+                    ${new Date(att.timestamp).toLocaleString()}
+                </td>
+
+                <td class="p-4 text-center">
+
+                    <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-black">
+
+                        ${att.status}
+
+                    </span>
+
+                </td>
+
+            </tr>
+            `;
+        });
+
+    }
+);
+
+
+
+window.deleteLesson = async (id) => {
+
+    const confirmDelete =
+        confirm("Delete this item?");
+
+    if (!confirmDelete) return;
+
+    await deleteDoc(doc(db, "lessons", id));
+};
+
+
+
+window.handleLogout = async () => {
+
+    const confirmLogout =
+        confirm("Logout account?");
+
+    if (!confirmLogout) return;
+
+    await signOut(auth);
+
+    window.location.href = "login.html";
+};
+
+
+
+window.deployContentData = async (type) => {
+
+    try {
+
+        let title = "";
+        let subject = "";
+
+        if (type === "lessons") {
+
+            title =
+                document.getElementById("lessonTitle")?.value || "";
+
+            subject =
+                document.getElementById("lessonSubject")?.value || "";
+        }
+
+        if (type === "activities") {
+
+            title =
+                document.getElementById("activityTitle")?.value || "";
+
+            subject =
+                document.getElementById("activitySubject")?.value || "";
+        }
+
+        if (type === "assignments") {
+
+            title =
+                document.getElementById("assignmentTitle")?.value || "";
+
+            subject =
+                document.getElementById("assignmentSubject")?.value || "";
+        }
+
+        if (!title) {
+
+            alert("Please enter title.");
+            return;
+        }
+
+        await addDoc(collection(db, "lessons"), {
+
+            title,
+            subject,
+
+            type:
+                type === "lessons"
+                ? "lesson"
+                : type === "activities"
+                ? "activity"
+                : "assignment",
+
+            teacher: currentTeacherName,
+
+            timestamp: Date.now()
+        });
+
+        alert("Successfully deployed!");
+
+    } catch (err) {
+
+        console.log(err);
+
+        alert(err.message);
+    }
+};
+
+
+
+window.markAttendance = async () => {
+
+    try {
+
+        await addDoc(collection(db, "attendance"), {
+
+            name: "Sample Student",
+
+            email: "student@email.com",
+
+            timestamp: Date.now(),
+
+            status: "Present"
+        });
+
+        alert("Attendance submitted!");
+
+    } catch (err) {
+
+        console.log(err);
+
+        alert("Attendance failed.");
+    }
+};
+
+</script>
+
+</body>
+</html>

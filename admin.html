@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard  </title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:#f8fafc;
+}
+
+.nav-active{
+    background:#1e293b;
+    color:#60a5fa;
+    border-left:4px solid #3b82f6;
+}
+
+.content-section{
+    display:none;
+}
+
+.content-section.active{
+    display:block;
+    animation:fade .3s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="min-h-screen flex">
+
+
+<aside class="w-72 bg-[#0f172a] text-white fixed h-screen flex flex-col shadow-xl">
+
+<div class="p-8 border-b border-slate-800">
+
+<div class="flex items-center gap-3">
+
+<div class="bg-blue-600 p-3 rounded-xl">
+<i class="fas fa-shield-alt"></i>
+</div>
+
+<div>
+<h1 class="font-black text-lg">Admin Hub</h1>
+<p class="text-[10px] uppercase tracking-widest text-blue-400 font-bold">
+Admin Central
+</p>
+</div>
+
+</div>
+
+</div>
+
+<nav class="flex-1 p-4 space-y-2 mt-3">
+
+<button
+id="nav-teachers"
+data-tab="teachers"
+class="nav-btn nav-active w-full text-left px-4 py-4 rounded-xl font-bold text-slate-300 hover:bg-slate-800 transition">
+
+<i class="fas fa-chalkboard-teacher mr-3"></i>
+Manage Teachers
+
+</button>
+
+<button
+id="nav-students"
+data-tab="students"
+class="nav-btn w-full text-left px-4 py-4 rounded-xl font-bold text-slate-300 hover:bg-slate-800 transition">
+
+<i class="fas fa-user-graduate mr-3"></i>
+Manage Students
+
+</button>
+
+<button
+id="nav-schedules"
+data-tab="schedules"
+class="nav-btn w-full text-left px-4 py-4 rounded-xl font-bold text-slate-300 hover:bg-slate-800 transition">
+
+<i class="fas fa-calendar-alt mr-3"></i>
+Schedules
+
+</button>
+
+<button
+id="nav-system"
+data-tab="system"
+class="nav-btn w-full text-left px-4 py-4 rounded-xl font-bold text-slate-300 hover:bg-slate-800 transition">
+
+<i class="fas fa-server mr-3"></i>
+System Logs
+
+</button>
+
+</nav>
+
+<div class="p-4 border-t border-slate-800">
+
+<button
+id="logoutBtn"
+class="w-full bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white p-4 rounded-xl font-bold transition">
+
+<i class="fas fa-sign-out-alt mr-2"></i>
+Logout Portal
+
+</button>
+
+</div>
+
+</aside>
+
+
+<main class="flex-1 ml-72 p-10">
+
+
+<section id="section-teachers" class="content-section active space-y-6">
+
+<div>
+<h2 class="text-3xl font-black uppercase text-slate-800">
+Registered Faculty
+</h2>
+
+<p class="text-slate-400 font-bold text-sm">
+List of all instructors active in the system
+</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-sm border overflow-hidden">
+
+<table class="w-full">
+
+<thead class="bg-slate-50 border-b">
+
+<tr class="text-left text-xs uppercase text-slate-400 tracking-widest">
+
+<th class="p-6">Instructor Name</th>
+<th class="p-6">Email Address</th>
+<th class="p-6">Specialization</th>
+<th class="p-6 text-center">Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="table-teachers"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<section id="section-students" class="content-section space-y-6">
+
+<div>
+<h2 class="text-3xl font-black uppercase text-slate-800">
+Student Roster
+</h2>
+
+<p class="text-slate-400 font-bold text-sm">
+List of all enrolled students
+</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-sm border overflow-hidden">
+
+<table class="w-full">
+
+<thead class="bg-slate-50 border-b">
+
+<tr class="text-left text-xs uppercase text-slate-400 tracking-widest">
+
+<th class="p-6">Student Name</th>
+<th class="p-6">Email</th>
+<th class="p-6">Course</th>
+<th class="p-6">Year</th>
+<th class="p-6 text-center">Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="table-students"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- SCHEDULES -->
+<section id="section-schedules" class="content-section space-y-6">
+
+<div>
+<h2 class="text-3xl font-black uppercase text-slate-800">
+Class Schedules
+</h2>
+
+<p class="text-slate-400 font-bold text-sm">
+Manage school schedule system
+</p>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+
+
+<div class="bg-white p-6 rounded-3xl border shadow-sm space-y-4">
+
+<input
+id="schedSubject"
+type="text"
+placeholder="Subject"
+class="w-full p-4 rounded-xl bg-slate-50 border outline-none">
+
+<input
+id="schedTime"
+type="text"
+placeholder="Time"
+class="w-full p-4 rounded-xl bg-slate-50 border outline-none">
+
+<select
+id="schedTeacher"
+class="w-full p-4 rounded-xl bg-slate-50 border outline-none">
+</select>
+
+<div class="grid grid-cols-2 gap-2 text-sm">
+
+<label><input type="checkbox" class="day-check" value="Mon"> Monday</label>
+<label><input type="checkbox" class="day-check" value="Tue"> Tuesday</label>
+<label><input type="checkbox" class="day-check" value="Wed"> Wednesday</label>
+<label><input type="checkbox" class="day-check" value="Thu"> Thursday</label>
+<label><input type="checkbox" class="day-check" value="Fri"> Friday</label>
+<label><input type="checkbox" class="day-check" value="Sat"> Saturday</label>
+
+</div>
+
+<button
+id="saveScheduleBtn"
+class="w-full bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl font-black">
+
+Deploy Schedule
+
+</button>
+
+</div>
+
+
+<div class="xl:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+<div class="bg-white p-4 rounded-2xl border">
+<h1 class="font-black mb-3">Monday</h1>
+<div id="admin-sched-Mon" class="space-y-2"></div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl border">
+<h1 class="font-black mb-3">Tuesday</h1>
+<div id="admin-sched-Tue" class="space-y-2"></div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl border">
+<h1 class="font-black mb-3">Wednesday</h1>
+<div id="admin-sched-Wed" class="space-y-2"></div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl border">
+<h1 class="font-black mb-3">Thursday</h1>
+<div id="admin-sched-Thu" class="space-y-2"></div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl border">
+<h1 class="font-black mb-3">Friday</h1>
+<div id="admin-sched-Fri" class="space-y-2"></div>
+</div>
+
+<div class="bg-white p-4 rounded-2xl border">
+<h1 class="font-black mb-3">Saturday</h1>
+<div id="admin-sched-Sat" class="space-y-2"></div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="section-system" class="content-section space-y-6">
+
+<div>
+<h2 class="text-3xl font-black uppercase text-slate-800">
+System Logs
+</h2>
+
+<p class="text-slate-400 font-bold text-sm">
+Attendance and login monitoring
+</p>
+</div>
+
+<div class="bg-white rounded-3xl border shadow-sm overflow-hidden">
+
+<div class="p-6 border-b flex justify-between items-center">
+
+<h1 class="font-black uppercase text-xs tracking-widest text-slate-400">
+Attendance Logs
+</h1>
+
+<button
+id="clearLogsBtn"
+class="bg-rose-500 text-white px-4 py-2 rounded-xl text-xs font-black">
+
+Clear Logs
+
+</button>
+
+</div>
+
+<table class="w-full">
+
+<thead class="bg-slate-50 border-b">
+
+<tr class="text-left text-xs uppercase text-slate-400">
+
+<th class="p-4">Student</th>
+<th class="p-4">Time</th>
+
+</tr>
+
+</thead>
+
+<tbody id="table-attendance"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+onSnapshot,
+deleteDoc,
+doc,
+addDoc,
+getDocs
+}
+from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+import {
+getAuth,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyAtshCnMx25waGOtp2Tpk70FFZ5KHjy49Q",
+authDomain: "e-learning-system-c5061.firebaseapp.com",
+projectId: "e-learning-system-c5061",
+storageBucket: "e-learning-system-c5061.appspot.com",
+messagingSenderId: "735088663528",
+appId: "1:735088663528:web:aad5fba91fd6704fd4e25d"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const auth = getAuth(app);
+
+
+
+
+onAuthStateChanged(auth,(user)=>{
+
+if(!user){
+
+window.location.href="login.html";
+
+}
+
+});
+
+
+
+
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+const tab=btn.dataset.tab;
+
+document.querySelectorAll('.content-section').forEach(sec=>{
+sec.classList.remove('active');
+});
+
+document.querySelectorAll('.nav-btn').forEach(b=>{
+b.classList.remove('nav-active');
+});
+
+document.getElementById(`section-${tab}`).classList.add('active');
+
+btn.classList.add('nav-active');
+
+});
+
+});
+
+
+
+
+document.getElementById('logoutBtn')
+.addEventListener('click',()=>{
+
+signOut(auth)
+.then(()=>{
+
+window.location.href="login.html";
+
+});
+
+});
+
+
+
+
+onSnapshot(collection(db,"teachers"),snap=>{
+
+const table=document.getElementById('table-teachers');
+
+const teacherSelect=document.getElementById('schedTeacher');
+
+table.innerHTML="";
+teacherSelect.innerHTML="";
+
+snap.forEach(d=>{
+
+const t=d.data();
+
+table.innerHTML+=`
+
+<tr class="border-b hover:bg-slate-50">
+
+<td class="p-6 font-bold">${t.name || 'No Name'}</td>
+
+<td class="p-6 text-sm">${t.email || ''}</td>
+
+<td class="p-6 text-sm">${t.profession || 'Instructor'}</td>
+
+<td class="p-6 text-center">
+
+<button
+class="text-rose-500"
+onclick="deleteTeacher('${d.id}')">
+
+<i class="fas fa-trash"></i>
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+teacherSelect.innerHTML+=`
+
+<option value="${t.name}">
+${t.name}
+</option>
+
+`;
+
+});
+
+});
+
+
+
+
+onSnapshot(collection(db,"students"),snap=>{
+
+const table=document.getElementById('table-students');
+
+table.innerHTML="";
+
+snap.forEach(d=>{
+
+const s=d.data();
+
+table.innerHTML+=`
+
+<tr class="border-b hover:bg-slate-50">
+
+<td class="p-6 font-bold">${s.name || ''}</td>
+
+<td class="p-6">${s.email || ''}</td>
+
+<td class="p-6">${s.course || ''}</td>
+
+<td class="p-6">${s.year || ''}</td>
+
+<td class="p-6 text-center">
+
+<button
+class="text-rose-500"
+onclick="deleteStudent('${d.id}')">
+
+<i class="fas fa-trash"></i>
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+});
+
+
+
+
+document.getElementById('saveScheduleBtn')
+.addEventListener('click',async()=>{
+
+const subjectName=document.getElementById('schedSubject').value;
+
+const time=document.getElementById('schedTime').value;
+
+const teacherName=document.getElementById('schedTeacher').value;
+
+const days=[];
+
+document.querySelectorAll('.day-check:checked')
+.forEach(cb=>days.push(cb.value));
+
+if(!subjectName || !time || days.length===0){
+
+alert("Complete all schedule fields.");
+
+return;
+
+}
+
+await addDoc(collection(db,"schedules"),{
+
+subjectName,
+time,
+teacherName,
+days
+
+});
+
+alert("Schedule Added!");
+
+document.getElementById('schedSubject').value="";
+document.getElementById('schedTime').value="";
+
+document.querySelectorAll('.day-check')
+.forEach(cb=>cb.checked=false);
+
+});
+
+
+
+
+onSnapshot(collection(db,"schedules"),snap=>{
+
+const days=["Mon","Tue","Wed","Thu","Fri","Sat"];
+
+days.forEach(day=>{
+
+document.getElementById(`admin-sched-${day}`).innerHTML="";
+
+});
+
+snap.forEach(docSnap=>{
+
+const s=docSnap.data();
+
+const id=docSnap.id;
+
+const card=`
+
+<div class="bg-slate-50 p-3 rounded-xl border relative">
+
+<h1 class="font-black text-xs">${s.subjectName}</h1>
+
+<p class="text-xs">${s.teacherName}</p>
+
+<p class="text-[10px] text-blue-600 font-bold">
+${s.time}
+</p>
+
+<button
+onclick="deleteSchedule('${id}')"
+class="absolute top-2 right-2 text-rose-500">
+
+<i class="fas fa-times-circle"></i>
+
+</button>
+
+</div>
+
+`;
+
+s.days.forEach(day=>{
+
+document.getElementById(`admin-sched-${day}`)
+.innerHTML+=card;
+
+});
+
+});
+
+});
+
+
+
+
+onSnapshot(collection(db,"attendance"),snap=>{
+
+const table=document.getElementById('table-attendance');
+
+table.innerHTML="";
+
+snap.forEach(d=>{
+
+const a=d.data();
+
+table.innerHTML+=`
+
+<tr class="border-b">
+
+<td class="p-4">
+
+<div class="font-bold">${a.name || ''}</div>
+
+<div class="text-xs text-slate-400">
+${a.email || ''}
+</div>
+
+</td>
+
+<td class="p-4 text-sm">
+
+${new Date(
+a.timestamp?.seconds
+? a.timestamp.seconds*1000
+: Date.now()
+).toLocaleString()}
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+});
+
+
+
+
+window.deleteTeacher=async(id)=>{
+
+if(confirm("Delete teacher?")){
+
+await deleteDoc(doc(db,"teachers",id));
+
+}
+
+};
+
+window.deleteStudent=async(id)=>{
+
+if(confirm("Delete student?")){
+
+await deleteDoc(doc(db,"students",id));
+
+}
+
+};
+
+window.deleteSchedule=async(id)=>{
+
+if(confirm("Delete schedule?")){
+
+await deleteDoc(doc(db,"schedules",id));
+
+}
+
+};
+
+
+
+
+document.getElementById('clearLogsBtn')
+.addEventListener('click',async()=>{
+
+if(confirm("Clear attendance history?")){
+
+const snap=await getDocs(collection(db,"attendance"));
+
+const promises=[];
+
+snap.forEach(d=>{
+
+promises.push(deleteDoc(doc(db,"attendance",d.id)));
+
+});
+
+await Promise.all(promises);
+
+alert("Logs cleared.");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
